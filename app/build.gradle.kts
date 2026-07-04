@@ -2,30 +2,15 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id ("com.google.gms.google-services") version "4.4.2"
-    id ("kotlin-kapt")
-    id ("com.google.dagger.hilt.android") version "2.56.1"
+    id("com.google.gms.google-services") version "4.4.2"
+    // KSP replaces kapt: native Kotlin annotation processing, ~2x faster builds
+    id("com.google.devtools.ksp") version "2.0.21-1.0.28"
+    id("com.google.dagger.hilt.android") version "2.56.1"
 }
-
-kapt {
-    javacOptions {
-        option("-Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true")
-    }
-}
-
 
 android {
     namespace = "com.example.fint"
     compileSdk = 35
-
-    kapt {
-        correctErrorTypes = true
-        useBuildCache = true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.6.7"
-    }
 
     defaultConfig {
         applicationId = "com.example.fint"
@@ -106,13 +91,13 @@ dependencies {
 
     implementation ("com.google.dagger:hilt-android:2.56.1")
 
-    kapt ("com.google.dagger:hilt-android-compiler:2.56.1")
+    ksp("com.google.dagger:hilt-android-compiler:2.56.1")
 
     implementation ("androidx.room:room-runtime:2.7.0")
 
     implementation ("androidx.room:room-ktx:2.7.0")
 
-    kapt ("androidx.room:room-compiler:2.7.0")
+    ksp("androidx.room:room-compiler:2.7.0")
 
     implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 
